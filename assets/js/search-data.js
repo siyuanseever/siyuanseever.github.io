@@ -30,7 +30,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "post-从-test-time-memory-到-test-time-abstraction-读-titans-后的一些思考",
+        },{id: "post-from-agi-to-superintelligence-measuring-capability-and-research-acceleration",
+        
+          title: "From AGI to Superintelligence: Measuring Capability and Research Acceleration",
+        
+        description: "How frontier models compare with people, what Anthropic&#39;s research acceleration data show, and what experiment memory contributes to recursive self-improvement.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/from-agi-to-superintelligence-en/";
+          
+        },
+      },{id: "post-从-test-time-memory-到-test-time-abstraction-读-titans-后的一些思考",
         
           title: "从 Test-Time Memory 到 Test-Time Abstraction：读 Titans 后的一些思考",
         
