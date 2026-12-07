@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "From AGI to Superintelligence: Measuring Capability and Research Acceleration"
+title: "How Far Off Is AGI? Human Benchmarks and Recursive Self-Improvement"
 date: 2026-12-04 00:00:00+08:00
 description: "How frontier models compare with people, what Anthropic's research acceleration data show, and what experiment memory contributes to recursive self-improvement."
 tags: [AGI, RSI, AI-Evaluation]
@@ -8,11 +8,11 @@ categories: research
 thumbnail: assets/img/rsi/forecast.svg
 ---
 
-[中文原文 on Zhihu][zhihu]
-
-In the October 2026 release of ECI-H, GPT-6 Astra's high-reasoning configuration scored above the point estimate for domain experts. Linear and exponential extrapolations reach the same top-human reference in June 2029 and November 2028, respectively. That reference rests on high scores from two games. In a separate study, METR found that Anthropic's model capabilities began improving faster around October 2025. A controlled experiment on recursive self-improvement found that preserving experiment memory raised success on held-out programming tasks by an average of 2.36 percentage points. These observations measure different things. Together they show how much progress has already been measured and where the evidence stops short of dating AGI or superintelligence.
+If past trends hold, frontier AI models could reach the top human reference in the chart below around 2029. The exponential fit reaches it in November 2028, and the linear fit in June 2029. That reference comes from just two games. To estimate when AGI might arrive, we need to know when the same system can reliably perform at human level across fields such as science and engineering. The timeline also depends on how much AI can speed up its own development and whether it can use what it learns from one experiment to choose a better one next.
 
 {% include figure.liquid path="assets/img/rsi/forecast.svg" alt="ECI-H frontier snapshots and two extrapolations. The exponential curve reaches the two-game reference around November 2028 and the linear curve around June 2029." caption="Figure 1. The curves are anchored at the October 2026 frontier snapshot. The dates apply to a 245.7-point reference fitted from two games." loading="eager" %}
+
+[中文原文 on Zhihu][zhihu]
 
 ## 1. Superhuman at a task, general across tasks
 
