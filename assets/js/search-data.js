@@ -30,9 +30,9 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "post-from-agi-to-superintelligence-measuring-capability-and-research-acceleration",
+        },{id: "post-how-far-off-is-agi-human-benchmarks-and-recursive-self-improvement",
         
-          title: "From AGI to Superintelligence: Measuring Capability and Research Acceleration",
+          title: "How Far Off Is AGI? Human Benchmarks and Recursive Self-Improvement",
         
         description: "How frontier models compare with people, what Anthropic&#39;s research acceleration data show, and what experiment memory contributes to recursive self-improvement.",
         section: "Posts",
