@@ -29,6 +29,8 @@ Previously, he worked as an algorithm researcher at Megvii in Beijing, deliverin
 
 He received his M.S. in Electronic and Communication Engineering from Xidian University, where his research centered on deep-learning-based radar anti-jamming detection and intelligent electromagnetic games.
 
+<p class="mt-3 mb-4"><a class="btn btn-outline-primary" href="{{ '/cv/' | relative_url }}">View my CV</a></p>
+
 ---
 
 <p><i class="fa-solid fa-leaf gh-icon"></i> <a href="https://siyuanseever.github.io/sensen-story/">森森物语 Sensen Story</a> <span class="text-muted"><small>— a gentle companion app I build on my own; scan the QR code on the page to try it</small></span></p>
