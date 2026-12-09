@@ -16,7 +16,7 @@ _styles: >
   .eci-article mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 ---
 
-[中文原文](/blog/2026/mathematics-of-eci/) · [知乎](https://zhuanlan.zhihu.com/p/2114020265315386567)
+[中文原文](/blog/2026/mathematics-of-eci/)
 
 <div class="eci-article" lang="en" markdown="1">
 

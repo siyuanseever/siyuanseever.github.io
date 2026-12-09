@@ -16,7 +16,7 @@ _styles: >
   .eci-article mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 ---
 
-[English](/blog/2026/mathematics-of-eci-en/) · [知乎](https://zhuanlan.zhihu.com/p/2114020265315386567)
+[English](/blog/2026/mathematics-of-eci-en/)
 
 <div class="eci-article" lang="zh-CN" markdown="1">
 
@@ -747,7 +747,7 @@ $$
 
 下篇《从随机游走到两阶段采样》用前面六格数据的网格后验检验 Metropolis，再比较真实全量数据上的两种 NUTS 设置。
 
-如果想看能力指标怎样用在人与模型的比较上，我在[《AGI 还有多久？从人类能力对照到 AI 的递归自我改进》](https://zhuanlan.zhihu.com/p/2112221347292111773)里用了把人类成绩纳入比较的 ECI‑H，并讨论了用它外推能力进展的局限。
+如果想看能力指标怎样用在人与模型的比较上，我在[《AGI 还有多久？从人类能力对照到 AI 的递归自我改进》（英文版）](/blog/2026/from-agi-to-superintelligence-en/)里用了把人类成绩纳入比较的 ECI‑H，并讨论了用它外推能力进展的局限。
 
 实验数据、计算程序和运行说明集中在同一处。[ECI 复现实验仓库](https://github.com/siyuanseever/eci-math)
 
