@@ -29,7 +29,7 @@ Evaluating a language model usually starts with a concrete task. Give it a math 
 
 {% include eci-chart.liquid name="leaderboard" image="/assets/img/eci-math/leaderboard-en.svg" alt="Seven models from the December 8, 2026 ECI snapshot, with 90% credible intervals and diamond markers for the two anchors." %}
 
-_Figure 1. Seven models from the December 8, 2026 Epoch AI snapshot. Dots show posterior means, and horizontal lines show 90% credible intervals. Diamonds mark the fixed scores of Claude 3.5 Sonnet and GPT-5._ [Epoch leaderboard](https://epoch.ai/eci) · [Same-snapshot replication](#leaderboard-reproduction) · [Figure data](/assets/data/eci-math/leaderboard-sample-2026-12-08.csv)
+_Figure 1. Seven models from the December 8, 2026 Epoch AI snapshot. Dots show posterior means, and horizontal lines show 90% credible intervals. Diamonds mark the fixed scores of Claude 3.5 Sonnet and GPT-5._ [Epoch leaderboard](https://epoch.ai/eci) · [Same-snapshot replication](#leaderboard-reproduction) · [Figure data](/assets/data/eci-math/leaderboard-reproduction-2026-12-08.csv)
 
 ### Comparing models that took different tests
 

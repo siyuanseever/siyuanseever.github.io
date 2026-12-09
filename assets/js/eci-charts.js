@@ -111,6 +111,9 @@
   }
 
   function leaderboard(t, rows) {
+    if (rows.length !== 7 || rows.some((row) => !row.replication_eci)) {
+      throw new Error("Incomplete ECI leaderboard replication data");
+    }
     const anchor = JSON.stringify(t("固定锚点", "Fixed anchor"));
     return intervalPlot(t, {
       data: values(rows),
@@ -363,7 +366,7 @@
   let posteriorData;
   const loadPosterior = () => (posteriorData ??= loadData("sonnet-4-posterior.json", { type: "json" }));
   const figures = {
-    leaderboard: async (t) => leaderboard(t, await loadData("leaderboard-sample-2026-12-08.csv", { type: "csv", parse: { eci: "number" } })),
+    leaderboard: async (t) => leaderboard(t, await loadData("leaderboard-reproduction-2026-12-08.csv", { type: "csv", parse: { eci: "number" } })),
     irt,
     beta,
     likelihood,

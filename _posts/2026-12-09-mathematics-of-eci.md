@@ -29,7 +29,7 @@ _styles: >
 
 {% include eci-chart.liquid name="leaderboard" image="/assets/img/eci-math/leaderboard.svg" alt="Epoch 2026 年 12 月 8 日 ECI 榜单截面。七个模型的分数与 90% 可信区间，两个定标锚点用菱形标出" %}
 
-_图 1　2026 年 12 月 8 日保存的 Epoch AI 榜单快照，选取七款模型。点是 ECI 后验均值，横线是 90% 可信区间。Claude 3.5 Sonnet 和 GPT-5 的分数由定标固定，用菱形标出。[Epoch 榜单](https://epoch.ai/eci) · [同快照复现对照](#leaderboard-reproduction) · [作图数据](/assets/data/eci-math/leaderboard-sample-2026-12-08.csv)_
+_图 1　2026 年 12 月 8 日保存的 Epoch AI 榜单快照，选取七款模型。点是 ECI 后验均值，横线是 90% 可信区间。Claude 3.5 Sonnet 和 GPT-5 的分数由定标固定，用菱形标出。[Epoch 榜单](https://epoch.ai/eci) · [同快照复现对照](#leaderboard-reproduction) · [作图数据](/assets/data/eci-math/leaderboard-reproduction-2026-12-08.csv)_
 
 ### 没做过同一套题的模型怎样比较
 
