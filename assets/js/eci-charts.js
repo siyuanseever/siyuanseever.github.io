@@ -59,12 +59,13 @@
     };
   }
 
-  function intervalPlot(t, { data, category, label, transform, rows, domain, digits }) {
+  function intervalPlot(t, { data, category, label, transform, rows, domain, digits, extraTooltip = [] }) {
     const format = "." + digits + "f";
     const tip = [
       tooltip(category, label),
       tooltip("mean", t("后验均值", "Posterior mean"), format),
       tooltip("interval", t("90% 可信区间", "90% credible interval")),
+      ...extraTooltip,
     ];
     const x = quantitative("mean", t("ECI 分数", "ECI score"), domain, { axis: { tickCount: 5 } });
     const y = {
@@ -110,6 +111,7 @@
   }
 
   function leaderboard(t, rows) {
+    const anchor = JSON.stringify(t("固定锚点", "Fixed anchor"));
     return intervalPlot(t, {
       data: values(rows),
       category: "Model",
@@ -118,6 +120,17 @@
         { calculate: "datum.eci", as: "mean" },
         { calculate: "datum.eci_ci_low ? toNumber(datum.eci_ci_low) : null", as: "low" },
         { calculate: "datum.eci_ci_high ? toNumber(datum.eci_ci_high) : null", as: "high" },
+        { calculate: "toNumber(datum.replication_eci)", as: "replicationMean" },
+        {
+          calculate:
+            "isValid(datum.low) ? format(toNumber(datum.replication_eci_ci_low), '.2f') + ' – ' + format(toNumber(datum.replication_eci_ci_high), '.2f') : " +
+            anchor,
+          as: "replicationInterval",
+        },
+      ],
+      extraTooltip: [
+        tooltip("replicationMean", t("复现均值", "Replicated mean"), ".2f"),
+        tooltip("replicationInterval", t("复现的 90% 可信区间", "Replicated 90% credible interval")),
       ],
       rows: 7,
       domain: [125, 180],

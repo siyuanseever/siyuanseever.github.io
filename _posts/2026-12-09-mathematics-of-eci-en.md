@@ -29,7 +29,7 @@ Evaluating a language model usually starts with a concrete task. Give it a math 
 
 {% include eci-chart.liquid name="leaderboard" image="/assets/img/eci-math/leaderboard-en.svg" alt="Seven models from the December 8, 2026 ECI snapshot, with 90% credible intervals and diamond markers for the two anchors." %}
 
-_Figure 1. Seven models from the December 8, 2026 Epoch AI snapshot. Dots show posterior means, and horizontal lines show 90% credible intervals. Diamonds mark the fixed scores of Claude 3.5 Sonnet and GPT-5._ [Epoch leaderboard](https://epoch.ai/eci) · [Figure data](/assets/data/eci-math/leaderboard-sample-2026-12-08.csv)
+_Figure 1. Seven models from the December 8, 2026 Epoch AI snapshot. Dots show posterior means, and horizontal lines show 90% credible intervals. Diamonds mark the fixed scores of Claude 3.5 Sonnet and GPT-5._ [Epoch leaderboard](https://epoch.ai/eci) · [Same-snapshot replication](#leaderboard-reproduction) · [Figure data](/assets/data/eci-math/leaderboard-sample-2026-12-08.csv)
 
 ### Comparing models that took different tests
 
@@ -701,6 +701,22 @@ The grid mean is 1.237 points above the reproduced full fit, and its interval is
 {% include eci-chart.liquid name="intervals" image="/assets/img/eci-math/intervals-en.svg" alt="Sonnet 4 posterior means and credible intervals from the grid and the full fit." %}
 
 _Figure 9. Points show posterior means and segments join the 5th and 95th percentiles. Including both endpoints of the discrete grid interval covers about 93.6% of its posterior mass._
+
+#### Reproducing the seven models in Figure 1 {#leaderboard-reproduction}
+
+The full run jointly fit 266 models on 3,024 scores across 57 benchmarks. The table compares the same December 8 snapshot with our converged two-stage fit. Each cell gives the ECI posterior mean followed by its 90% equal-tailed credible interval.
+
+| Model             |                   Epoch |   Full-data replication |
+| ----------------- | ----------------------: | ----------------------: |
+| Claude Fable 5.2  | 172.87 [169.46, 176.52] | 172.81 [169.57, 176.44] |
+| Gemini 4 Neon     | 171.58 [168.27, 175.32] | 171.54 [168.21, 175.18] |
+| GPT-6.2 Astra     | 171.38 [168.13, 174.92] | 171.34 [168.06, 175.00] |
+| Kimi K3.1 Pro     | 160.92 [158.72, 163.31] | 160.86 [158.70, 163.25] |
+| GPT-5             |         150.00 (anchor) |         150.00 (anchor) |
+| Claude Sonnet 4   | 141.82 [140.25, 143.28] | 141.80 [140.23, 143.34] |
+| Claude 3.5 Sonnet |         130.00 (anchor) |         130.00 (anchor) |
+
+Among the five estimated models, the largest difference in posterior means is 0.060 ECI points, for Claude Fable 5.2. The two anchors are fixed by calibration. [Replication code and data](https://github.com/siyuanseever/eci-math)
 
 ### Adding a benchmark to learn shared hyperparameters
 

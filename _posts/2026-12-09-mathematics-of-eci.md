@@ -29,7 +29,7 @@ _styles: >
 
 {% include eci-chart.liquid name="leaderboard" image="/assets/img/eci-math/leaderboard.svg" alt="Epoch 2026 年 12 月 8 日 ECI 榜单截面。七个模型的分数与 90% 可信区间，两个定标锚点用菱形标出" %}
 
-_图 1　2026 年 12 月 8 日保存的 Epoch AI 榜单快照，选取七款模型。点是 ECI 后验均值，横线是 90% 可信区间。Claude 3.5 Sonnet 和 GPT-5 的分数由定标固定，用菱形标出。[Epoch 榜单](https://epoch.ai/eci) · [作图数据](/assets/data/eci-math/leaderboard-sample-2026-12-08.csv)_
+_图 1　2026 年 12 月 8 日保存的 Epoch AI 榜单快照，选取七款模型。点是 ECI 后验均值，横线是 90% 可信区间。Claude 3.5 Sonnet 和 GPT-5 的分数由定标固定，用菱形标出。[Epoch 榜单](https://epoch.ai/eci) · [同快照复现对照](#leaderboard-reproduction) · [作图数据](/assets/data/eci-math/leaderboard-sample-2026-12-08.csv)_
 
 ### 没做过同一套题的模型怎样比较
 
@@ -720,6 +720,22 @@ _图 8　上图每根竖线代表一个可取分数的后验概率。下图从�
 {% include eci-chart.liquid name="intervals" image="/assets/img/eci-math/intervals.svg" alt="Claude Sonnet 4 的六格网格和全量拟合的 ECI 均值与可信区间" %}
 
 _图 9　点为后验均值，横线连接第 5 与第 95 百分位。六格网格的后验是离散的，含端点的区间实际覆盖约 93.6% 的后验权重。_
+
+#### 图 1 七款模型的全量复现 {#leaderboard-reproduction}
+
+这次全量拟合用 57 项基准的 3,024 条成绩联合估计了 266 款模型。下表把 12 月 8 日快照的 Epoch 榜单和通过诊断的两阶段拟合逐款对照。每格先列 ECI 后验均值，再列 90% 等尾可信区间。
+
+| 模型              |              Epoch 榜单 |            全量拟合复现 |
+| ----------------- | ----------------------: | ----------------------: |
+| Claude Fable 5.2  | 172.87 [169.46, 176.52] | 172.81 [169.57, 176.44] |
+| Gemini 4 Neon     | 171.58 [168.27, 175.32] | 171.54 [168.21, 175.18] |
+| GPT-6.2 Astra     | 171.38 [168.13, 174.92] | 171.34 [168.06, 175.00] |
+| Kimi K3.1 Pro     | 160.92 [158.72, 163.31] | 160.86 [158.70, 163.25] |
+| GPT-5             |           150.00 (锚点) |           150.00 (锚点) |
+| Claude Sonnet 4   | 141.82 [140.25, 143.28] | 141.80 [140.23, 143.34] |
+| Claude 3.5 Sonnet |           130.00 (锚点) |           130.00 (锚点) |
+
+五款非锚点模型里，后验均值偏差最大的是 Claude Fable 5.2，约 0.060 ECI 分。两个锚点的分数由定标固定。[复现代码与数据](https://github.com/siyuanseever/eci-math)
 
 ### 加一项基准，估计跨基准的超参数
 
