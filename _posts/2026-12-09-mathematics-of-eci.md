@@ -1,5 +1,8 @@
 ---
 layout: post
+chart:
+  vega_lite: true
+  eci: true
 title: "大模型能力指数 ECI 的数学原理（上）：贝叶斯建模"
 description: "从随机撒点推导 Beta 函数，逐步解释 Epoch 如何根据评测成绩估计模型能力，并用真实成绩复算 ECI。"
 date: 2026-12-09 00:00:00+08:00
@@ -24,7 +27,7 @@ _styles: >
 
 评价一个大模型，通常从具体任务开始。让它做数学题、改一段程序，或者读完材料再回答问题。一套评测把这些表现汇成一个成绩。做榜单时，手里已经有了许多套评测的成绩。各套题的难度不同，各模型做过的题也不完全一样。Epoch 的大模型能力指数 ECI（Epoch Capabilities Index）用一套统计模型把这些成绩放到同一把尺上，同时估计模型能力和评测难度。 [Epoch 怎样从成绩估计能力](https://epoch.ai/publications/eci-bayesian-methodology#how-the-eci-turns-benchmark-scores-into-capability-estimates)
 
-![Epoch 2026 年 12 月 8 日 ECI 榜单截面。七个模型的分数与 90% 可信区间，两个定标锚点用菱形标出](/assets/img/eci-math/leaderboard.svg)
+{% include eci-chart.liquid name="leaderboard" image="/assets/img/eci-math/leaderboard.svg" alt="Epoch 2026 年 12 月 8 日 ECI 榜单截面。七个模型的分数与 90% 可信区间，两个定标锚点用菱形标出" %}
 
 _图 1　2026 年 12 月 8 日保存的 Epoch AI 榜单快照，选取七款模型。点是 ECI 后验均值，横线是 90% 可信区间。Claude 3.5 Sonnet 和 GPT-5 的分数由定标固定，用菱形标出。[Epoch 榜单](https://epoch.ai/eci) · [作图数据](/assets/data/eci-math/leaderboard-sample-2026-12-08.csv)_
 
@@ -171,7 +174,7 @@ $$
 \mu_{mb}=\frac{1}{1+\exp[-\alpha_b(C_m-D_b)]}.
 $$
 
-![同难度的两项基准在不同斜率下的预期得分曲线](/assets/img/eci-math/irt.svg)
+{% include eci-chart.liquid name="irt" image="/assets/img/eci-math/irt.svg" alt="同难度的两项基准在不同斜率下的预期得分曲线" %}
 
 _图 3　Epoch 文档给出的同难度例子。两条曲线在 145.4 分处都预测 50%。能力升到 150 分时，WeirdML 约为 59.1%，ARC-AGI 约为 72.4%。[原始参数](https://epoch.ai/data/eci-documentation/methodology)_
 
@@ -365,9 +368,9 @@ $$
 
 例如，若中点标准差为 $$0.10$$，就得到 $$\kappa_b=24$$。预期得分为 $$0.50$$ 时，把 24 平分成 $$(12,12)$$。预期得分为 $$0.75$$ 时，按三比一分成 $$(18,6)$$。在后一个位置，标准差约为 $$0.087$$。
 
-![浓度都是 24 的两条 Beta 密度曲线，虚线为各自的均值](/assets/img/eci-math/beta.svg)
+{% include eci-chart.liquid name="beta" image="/assets/img/eci-math/beta.svg" alt="浓度都是 24 的两条 Beta 密度曲线，虚线为各自的均值" %}
 
-_图 5　两个教学分布的浓度都为 24。虚线标出均值，曲线围绕各自的均值集中。_
+_图 5　两条曲线的均值固定在 0.50 和 0.75，虚线标出各自的均值。浓度初始为 24。拖动滑块可以比较同一均值下分布的宽窄。_
 
 #### ECI 最终使用的单格得分分布
 
@@ -551,9 +554,9 @@ $$
 
 第二节观察到红蓝点按要求分列两侧，更新的是分界点的位置。这里观察到一格连续评测成绩，用 Beta 密度给整组参数 $$\theta$$ 的不同候选值加权。
 
-![同一观测分数 0.80 在两条 Beta 曲线上的密度高度分别为 0.96 和 1.92](/assets/img/eci-math/likelihood.svg)
+{% include eci-chart.liquid name="likelihood" image="/assets/img/eci-math/likelihood.svg" alt="同一观测分数 0.80 在两条 Beta 曲线上的密度高度分别为 0.96 和 1.92" %}
 
-_图 7　竖虚线固定观测成绩为 0.80。两个圆点是它在两组候选参数下的密度，也就是比较这两组参数时用的似然。两点的高度比是 1:2。_
+_图 7　观测成绩初始为 0.80，两点的高度比是 1:2。拖动滑块可改变观测成绩，比较两组候选参数给出的似然。_
 
 橙线对应 $$Y\sim\mathrm{Beta}(3,1)$$。它的均值是 $$\mathbb E[Y]=3/(3+1)=0.75$$。它的密度为 $$f(y)=3y^2$$，在 $$0<y<1$$ 上一直递增，因此密度最高处在右端 $$y=1$$（取左极限）。橙色圆点标的是观测值 $$y=0.80$$ 处的密度 $$1.92$$。
 
@@ -700,7 +703,7 @@ $$
 
 再把分数从低到高累加概率。到 136.667 分时，累计概率从约 $$4.36\%$$ 跳到 $$11.35\%$$，第一次越过 $$5\%$$。到 150 分时，从约 $$85.10\%$$ 跳到 $$97.96\%$$，第一次越过 $$95\%$$。因此两个端点是 $$[136.667,\,150.000]$$。全量拟合也逐组定标，再用保留的后验样本计算均值和分位数。
 
-![六格实验得到的 Sonnet 4 分数后验。上图是每个分数的后验概率，下图是阶梯状的累计概率，标出第 5 和第 95 百分位](/assets/img/eci-math/score-posterior.svg)
+{% include eci-chart.liquid name="score-posterior" image="/assets/img/eci-math/score-posterior.svg" alt="六格实验得到的 Sonnet 4 分数后验。上图是每个分数的后验概率，下图是阶梯状的累计概率，标出第 5 和第 95 百分位" %}
 
 _图 8　上图每根竖线代表一个可取分数的后验概率。下图从左到右累加这些概率，橙点标出累计概率第一次跨过 5% 和 95% 的位置。横轴放大了 120–160 分，两端以外的权重仍参与均值和累计概率的计算。_
 
@@ -714,7 +717,7 @@ _图 8　上图每根竖线代表一个可取分数的后验概率。下图从�
 
 小实验的均值比全量复现高 **1.237 分**，区间宽度约为全量复现的 **4.3 倍**。两次拟合同时改变了数据覆盖、网格精度和先验。这个对照可以看出教学模型和完整模型的差异，无法单独量化少用评测的影响。两个锚点按定义固定为 130 和 150，因此只比较目标模型。
 
-![Claude Sonnet 4 的六格网格和全量拟合的 ECI 均值与可信区间](/assets/img/eci-math/intervals.svg)
+{% include eci-chart.liquid name="intervals" image="/assets/img/eci-math/intervals.svg" alt="Claude Sonnet 4 的六格网格和全量拟合的 ECI 均值与可信区间" %}
 
 _图 9　点为后验均值，横线连接第 5 与第 95 百分位。六格网格的后验是离散的，含端点的区间实际覆盖约 93.6% 的后验权重。_
 

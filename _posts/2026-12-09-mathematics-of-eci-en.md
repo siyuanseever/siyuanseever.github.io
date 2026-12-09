@@ -1,5 +1,8 @@
 ---
 layout: post
+chart:
+  vega_lite: true
+  eci: true
 title: "The Mathematics of the Epoch Capabilities Index (Part 1): Bayesian Modeling"
 description: "How the ECI estimates model capability from benchmark scores, with a Beta likelihood derivation and a reproducible grid calculation."
 date: 2026-12-09 00:00:00+08:00
@@ -24,7 +27,7 @@ _styles: >
 
 Evaluating a language model usually starts with a concrete task. Give it a math problem, ask it to fix some code, or have it read a passage and answer questions about it. A benchmark collects these performances into a score. A leaderboard has to work with scores from many benchmarks. The benchmarks differ in difficulty, and the models have not all taken the same tests. Epoch's Capabilities Index, or ECI, uses a statistical model to put those results on a common scale while estimating model capability and benchmark difficulty together. [Epoch's overview of the model](https://epoch.ai/publications/eci-bayesian-methodology#how-the-eci-turns-benchmark-scores-into-capability-estimates)
 
-![Seven models from the December 8, 2026 ECI snapshot, with 90% credible intervals and diamond markers for the two anchors.](/assets/img/eci-math/leaderboard-en.svg)
+{% include eci-chart.liquid name="leaderboard" image="/assets/img/eci-math/leaderboard-en.svg" alt="Seven models from the December 8, 2026 ECI snapshot, with 90% credible intervals and diamond markers for the two anchors." %}
 
 _Figure 1. Seven models from the December 8, 2026 Epoch AI snapshot. Dots show posterior means, and horizontal lines show 90% credible intervals. Diamonds mark the fixed scores of Claude 3.5 Sonnet and GPT-5._ [Epoch leaderboard](https://epoch.ai/eci) · [Figure data](/assets/data/eci-math/leaderboard-sample-2026-12-08.csv)
 
@@ -169,7 +172,7 @@ $$
 \mu_{mb}=\frac{1}{1+\exp[-\alpha_b(C_m-D_b)]}.
 $$
 
-![Two IRT curves with different slopes and the same benchmark difficulty.](/assets/img/eci-math/irt-en.svg)
+{% include eci-chart.liquid name="irt" image="/assets/img/eci-math/irt-en.svg" alt="Two IRT curves with different slopes and the same benchmark difficulty." %}
 
 _Figure 3. In Epoch's example, both curves predict 50% at an ECI of 145.4. At 150, WeirdML is at about 59.1% and ARC-AGI at about 72.4%._ [Source parameters](https://epoch.ai/data/eci-documentation/methodology)
 
@@ -354,9 +357,9 @@ $$
 
 When $$\sigma_b=0.10$$, the concentration is 24. At an expected score of 0.50 the shapes are $$(12,12)$$. At 0.75 they are $$(18,6)$$ and the standard deviation is about 0.087.
 
-![Two Beta densities with concentration 24 and different means.](/assets/img/eci-math/beta-en.svg)
+{% include eci-chart.liquid name="beta" image="/assets/img/eci-math/beta-en.svg" alt="Two Beta densities with concentration 24 and different means." %}
 
-_Figure 5. Both distributions have concentration 24. Dashed guides mark their respective means._
+_Figure 5. The means stay fixed at 0.50 and 0.75, marked by dashed lines. Concentration starts at 24. Move the slider to compare how spread out each distribution is._
 
 #### The resulting score model
 
@@ -533,9 +536,9 @@ For each candidate, keep the target model's capability and both anchor capabilit
 
 The divider example updated a position after observing acceptance. Here a continuous benchmark result updates an entire parameter setting through its Beta density.
 
-![An observed score of 0.80 evaluated under two Beta densities. The heights are 0.96 and 1.92.](/assets/img/eci-math/likelihood-en.svg)
+{% include eci-chart.liquid name="likelihood" image="/assets/img/eci-math/likelihood-en.svg" alt="An observed score of 0.80 evaluated under two Beta densities. The heights are 0.96 and 1.92." %}
 
-_Figure 7. At the fixed observation of 0.80, the points give the two likelihoods. Their ratio is 1 to 2._
+_Figure 7. At the initial observed score of 0.80, the two likelihoods are in a 1:2 ratio. Move the slider to compare the two likelihoods at other observed scores._
 
 The orange curve is $$\mathrm{Beta}(3,1)$$. It has mean $$3/4$$ and density $$f(y)=3y^2$$, which increases all the way toward the right endpoint. The orange dot is the likelihood at the observed score, $$f(0.80)=1.92$$.
 
@@ -681,7 +684,7 @@ $$
 
 The cumulative probability jumps from about 4.36% to 11.35% at 136.667 and from about 85.10% to 97.96% at 150.000. These scores are the first crossings of 5% and 95%, respectively. The full fit uses the same order of operations with its posterior draws: calibrate first, then summarize.
 
-![Posterior score masses and cumulative probabilities for the six-score Sonnet 4 grid.](/assets/img/eci-math/score-posterior-en.svg)
+{% include eci-chart.liquid name="score-posterior" image="/assets/img/eci-math/score-posterior-en.svg" alt="Posterior score masses and cumulative probabilities for the six-score Sonnet 4 grid." %}
 
 _Figure 8. The upper panel shows posterior masses. The lower panel accumulates them, with markers at the first crossings of 5% and 95%. The display zooms in to 120–160. The calculation uses all scores._
 
@@ -695,7 +698,7 @@ _Figure 8. The upper panel shows posterior masses. The lower panel accumulates t
 
 The grid mean is 1.237 points above the reproduced full fit, and its interval is about 4.3 times as wide. The fits also differ in coverage, grid resolution, and prior specification. The comparison shows how the small teaching model differs from the full fit. The two anchors are fixed at 130 and 150 in both calculations.
 
-![Sonnet 4 posterior means and credible intervals from the grid and the full fit.](/assets/img/eci-math/intervals-en.svg)
+{% include eci-chart.liquid name="intervals" image="/assets/img/eci-math/intervals-en.svg" alt="Sonnet 4 posterior means and credible intervals from the grid and the full fit." %}
 
 _Figure 9. Points show posterior means and segments join the 5th and 95th percentiles. Including both endpoints of the discrete grid interval covers about 93.6% of its posterior mass._
 
