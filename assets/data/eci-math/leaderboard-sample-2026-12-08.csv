@@ -1,0 +1,8 @@
+Model,eci,eci_ci_low,eci_ci_high
+Claude Fable 5.2,172.87,169.46,176.52
+Gemini 4 Neon,171.58,168.27,175.32
+GPT-6.2 Astra,171.38,168.13,174.92
+Kimi K3.1 Pro,160.92,158.72,163.31
+GPT-5,150.0,,
+Claude Sonnet 4,141.82,140.25,143.28
+Claude 3.5 Sonnet,130.0,,

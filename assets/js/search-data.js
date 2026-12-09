@@ -30,7 +30,29 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "post-how-far-off-is-agi-human-benchmarks-and-recursive-self-improvement",
+        },{id: "post-大模型能力指数-eci-的数学原理-上-贝叶斯建模",
+        
+          title: "大模型能力指数 ECI 的数学原理（上）：贝叶斯建模",
+        
+        description: "从随机撒点推导 Beta 函数，逐步解释 Epoch 如何根据评测成绩估计模型能力，并用真实成绩复算 ECI。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematics-of-eci/";
+          
+        },
+      },{id: "post-the-mathematics-of-the-epoch-capabilities-index-part-1-bayesian-modeling",
+        
+          title: "The Mathematics of the Epoch Capabilities Index (Part 1): Bayesian Modeling",
+        
+        description: "How the ECI estimates model capability from benchmark scores, with a Beta likelihood derivation and a reproducible grid calculation.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematics-of-eci-en/";
+          
+        },
+      },{id: "post-how-far-off-is-agi-human-benchmarks-and-recursive-self-improvement",
         
           title: "How Far Off Is AGI? Human Benchmarks and Recursive Self-Improvement",
         
