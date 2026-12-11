@@ -72,6 +72,13 @@ Polymarket also hosts contracts on when OpenAI or Anthropic will publicly announ
 
 In 2015, Urban cited a survey in which the median respondent assigned a 50% probability to human-level machine intelligence by 2040. Its definition concerned typical human performance across most professions. His [intelligence-scale illustration][urban] makes a different point: if the curve is already steep when it reaches the human range, crossing that range would take relatively little time. Extending our fitted curves shows how strongly this depends on the shape we assume. [Müller and Bostrom's survey][survey]
 
+<figure id="howard-growth">
+  <a href="https://waitbutwhy.com/wp-content/uploads/2015/01/Howard-Graph.png"><img src="https://waitbutwhy.com/wp-content/uploads/2015/01/Howard-Graph.png" class="img-fluid" width="1448" height="889" loading="lazy" alt="Jeremy Howard’s sketch of a steepening machine learning capability curve crossing the human reference."></a>
+  <figcaption class="caption">Jeremy Howard’s <a href="https://www.ted.com/talks/jeremy_howard_the_wonderful_and_terrifying_implications_of_computers_that_can_learn">2014 TEDx talk</a>, as reproduced in <a href="https://waitbutwhy.com/2015/01/artificial-intelligence-revolution-2.html">Tim Urban’s 2015 article</a>.</figcaption>
+</figure>
+
+Jeremy Howard’s sketch illustrates how quickly AI might go from human-level general intelligence (AGI) to superintelligence (ASI). The date around 2029 in Figure 1 refers only to when the extrapolated ECI-H score reaches the reference derived from two games.
+
 {% include figure.liquid path="assets/img/rsi/long-range.svg" alt="Linear and exponential scenario lines diverging through 2045, with observed ECI-H data ending in October 2026." caption="Figure 7. The two present-day fits diverge when carried far beyond the data. Their right-hand endpoints illustrate the assumptions and are outside the scale’s tested range." %}
 
 A system can have a research advantage even if each individual instance performs at a human level. Given sufficient compute and access to experiments, copies can test hypotheses in parallel. Once one instance verifies an improvement, others can reuse the result along with the conditions under which it worked. The advantage becomes recursive if what the system learns improves how it conducts its next round of research.
