@@ -17,7 +17,6 @@ description: Siyuan Liang · Algorithm Research Engineer
 <ul>
   <li>Built and launched a personalized news recommendation system, owning the recommendation algorithm and content distribution strategy.</li>
   <li>Designed a conversational recommendation agent that uses recommendation cards as entry points to multi-turn conversations. Defined the agent orchestration and long-term user memory design.</li>
-  <li>Improved place-name matching and reduced unnecessary language model calls in a travel assistant. Evaluated the changes by replaying 1,762 examples.</li>
 </ul>
 
 <h3>Independent Researcher <small>(Aug 2025 – Jun 2026)</small></h3>
